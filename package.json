@@ -1,0 +1,22 @@
+{
+  "name": "customer-evidence-packet-builder",
+  "version": "0.1.0",
+  "description": "A zero-dependency proof app that turns messy customer discovery evidence into concise decision packets.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build-packet.mjs data/sample-evidence.json --audience client --format markdown",
+    "build:json": "node scripts/build-packet.mjs data/sample-evidence.json --audience technical --format json",
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "forward-deployed-engineering",
+    "applied-ai",
+    "customer-discovery",
+    "evidence-packet",
+    "solutions-engineering",
+    "ai-product-engineering"
+  ],
+  "author": "Riley Spiller",
+  "license": "MIT"
+}

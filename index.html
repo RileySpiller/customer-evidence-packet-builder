@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customer Evidence Packet Builder</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">EP</div>
+          <div>
+            <p class="eyebrow">Proof workflow</p>
+            <h1>Customer Evidence Packet Builder</h1>
+          </div>
+        </div>
+
+        <div class="signal-card">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Messy input, clear packet.</strong>
+            <p>Turn notes, objections, links, goals, source snippets, and implementation facts into a concise decision surface.</p>
+          </div>
+        </div>
+
+        <nav class="nav-stack" aria-label="App sections">
+          <a href="#builder">Builder</a>
+          <a href="#packet">Packet</a>
+          <a href="#sources">Evidence</a>
+          <a href="#exports">Export</a>
+        </nav>
+
+        <div class="proof-note">
+          <h2>FDE shape</h2>
+          <p>Discovery -> signal extraction -> tradeoffs -> decision -> implementation next move.</p>
+        </div>
+      </aside>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Customer-facing AI builder proof</p>
+            <h2>Build the packet that helps a team decide.</h2>
+            <p class="hero-copy">A deterministic browser and CLI tool for compressing scattered customer evidence into a review-ready brief for clients, internal teams, investors, or technical implementers.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-action" id="loadDemoButton" type="button">Load Demo</button>
+            <button class="secondary-action" id="sampleTextButton" type="button">Paste Example</button>
+            <button class="secondary-action" id="resetButton" type="button">Reset</button>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Packet metrics">
+          <div class="metric">
+            <span id="metricReadiness">0</span>
+            <p>Readiness</p>
+          </div>
+          <div class="metric">
+            <span id="metricEvidence">0</span>
+            <p>Evidence Items</p>
+          </div>
+          <div class="metric">
+            <span id="metricRisks">0</span>
+            <p>Risks</p>
+          </div>
+          <div class="metric">
+            <span id="metricConfidence">-</span>
+            <p>Confidence</p>
+          </div>
+        </section>
+
+        <section class="workspace-grid" id="builder">
+          <form class="panel builder-form" id="packetForm">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Input</p>
+                <h2>Evidence Intake</h2>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Account
+                <input id="accountInput" name="account" placeholder="Northstar Health" />
+              </label>
+              <label>
+                Project
+                <input id="projectInput" name="project" placeholder="Patient intake automation" />
+              </label>
+            </div>
+
+            <label>
+              Decision to support
+              <input id="decisionInput" name="decision" placeholder="Should we run a scoped pilot?" />
+            </label>
+
+            <div class="form-row">
+              <label>
+                Audience
+                <select id="audienceInput" name="audience">
+                  <option value="client">Client</option>
+                  <option value="internal">Internal Team</option>
+                  <option value="investor">Investor</option>
+                  <option value="technical">Technical Review</option>
+                </select>
+              </label>
+              <label>
+                Review window
+                <select id="windowInput" name="window">
+                  <option value="48 hours">48 hours</option>
+                  <option value="this week">This week</option>
+                  <option value="this month">This month</option>
+                  <option value="later">Later</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Messy evidence
+              <textarea id="rawInput" name="raw" rows="16" spellcheck="true" placeholder="Paste notes, objections, goals, links, source snippets, doc facts, implementation constraints, and follow-up asks. JSON also works."></textarea>
+            </label>
+
+            <button class="primary-action full" type="submit">Build Packet</button>
+          </form>
+
+          <section class="panel packet-panel" id="packet">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Decision surface</p>
+                <h2 id="packetTitle">No packet yet</h2>
+              </div>
+              <span class="status-pill" id="decisionPill">Waiting</span>
+            </div>
+
+            <div class="recommendation">
+              <p class="label">Recommended Decision</p>
+              <h3 id="recommendationText">Load demo data or paste evidence to generate the first packet.</h3>
+              <p id="summaryText">The builder will score readiness, separate evidence from risk, and produce audience-specific language.</p>
+            </div>
+
+            <div class="lane-grid">
+              <article>
+                <p class="label">Top Evidence</p>
+                <div class="stack-list" id="topEvidenceList"></div>
+              </article>
+              <article>
+                <p class="label">Risks and Objections</p>
+                <div class="stack-list" id="riskList"></div>
+              </article>
+            </div>
+
+            <div class="lane-grid">
+              <article>
+                <p class="label">Implementation Move</p>
+                <div class="stack-list" id="implementationList"></div>
+              </article>
+              <article>
+                <p class="label">Open Questions</p>
+                <div class="stack-list" id="questionList"></div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel" id="sources">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Evidence trail</p>
+              <h2>Source Map</h2>
+            </div>
+          </div>
+          <div class="source-table" id="sourceTable"></div>
+        </section>
+
+        <section class="panel" id="exports">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Export</p>
+              <h2>Packet Markdown</h2>
+            </div>
+            <div class="export-actions">
+              <button class="secondary-action" id="copyMarkdownButton" type="button">Copy Markdown</button>
+              <button class="secondary-action" id="copyJsonButton" type="button">Copy JSON</button>
+            </div>
+          </div>
+          <textarea id="exportOutput" rows="18" readonly></textarea>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
